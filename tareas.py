@@ -3,7 +3,17 @@
 # Las tareas se guardan en una lista.
 
 def agregar_tarea(lista, titulo, fecha):
- """Crea una tarea nueva y la agrega a la lista."""
- tarea = {"titulo": titulo, "fecha": fecha, "completada": False}
- lista.append(tarea)
- return tarea
+    tarea = {"titulo": titulo, "fecha": fecha, "completada": False}
+    lista.append(tarea)
+
+def completar_tarea(lista, posicion):
+    if posicion < 0 or posicion >= len(lista):
+        return False
+    lista[posicion]["completada"] = True
+    return True
+
+def eliminar_tarea(lista, posicion):
+    if posicion < 0 or posicion >= len(lista):
+        return False
+    lista.pop(posicion)
+    return True
