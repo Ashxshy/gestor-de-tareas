@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "titulo": "Estudiar estadistica",
+    "fecha": "2026-11-30",
+    "completada": false
+  },
+  {
+    "id": 2,
+    "titulo": "Entregar informe",
+    "fecha": "2026-12-02",
+    "completada": false
+  }
+]
