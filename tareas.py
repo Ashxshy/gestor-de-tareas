@@ -2,10 +2,11 @@
 # # Las tareas se guardan en una lista.
 
 def agregar_tarea(lista, titulo, fecha):
-    lista.append({
+    """Agrega una tarea nueva a la lista, marcada como no completada."""
+    tarea = {
         "titulo": titulo,
         "fecha": fecha,
-        "completada": False
-    })
-
-    
+        "completada": False,
+    }
+    lista.append(tarea)
+    return tarea
