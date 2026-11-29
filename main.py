@@ -1,4 +1,24 @@
+import json
+import os
+
 from tareas import agregar_tarea, completar_tarea, eliminar_tarea
+
+ARCHIVO = "tareas.json"
+
+
+def cargar_tareas():
+    if os.path.exists(ARCHIVO):
+        try:
+            with open(ARCHIVO, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except json.JSONDecodeError:
+            return []
+    return []
+
+
+def guardar_tareas(lista):
+    with open(ARCHIVO, "w", encoding="utf-8") as f:
+        json.dump(lista, f, ensure_ascii=False, indent=2)
 
 
 def mostrar_tareas(lista):
@@ -19,7 +39,7 @@ def pedir_id():
 
 
 def main():
-    lista = []
+    lista = cargar_tareas()
     while True:
         print("\n1. Agregar tarea")
         print("2. Ver tareas")
@@ -33,6 +53,7 @@ def main():
             fecha = input("Fecha de entrega (AAAA-MM-DD): ")
             try:
                 agregar_tarea(lista, titulo, fecha)
+                guardar_tareas(lista)
                 print("Tarea agregada.")
             except ValueError as error:
                 print(error)
@@ -43,6 +64,7 @@ def main():
             id_tarea = pedir_id()
             if id_tarea is not None:
                 if completar_tarea(lista, id_tarea):
+                    guardar_tareas(lista)
                     print("Tarea completada.")
                 else:
                     print("No existe una tarea con ese ID.")
@@ -51,6 +73,7 @@ def main():
             id_tarea = pedir_id()
             if id_tarea is not None:
                 if eliminar_tarea(lista, id_tarea):
+                    guardar_tareas(lista)
                     print("Tarea eliminada.")
                 else:
                     print("No existe una tarea con ese ID.")

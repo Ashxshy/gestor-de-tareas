@@ -1,4 +1,4 @@
-# Tarea: {"id": 1, "titulo": "Estudiar", 
+# Tarea: {"id": 1, "titulo": "Estudiar",
 # "fecha": "2026-11-30", "completada": False}
 
 def _buscar_posicion(lista, id_tarea):
@@ -7,6 +7,7 @@ def _buscar_posicion(lista, id_tarea):
         if tarea["id"] == id_tarea:
             return i
     return None
+
 
 def agregar_tarea(lista, titulo, fecha):
     """Agrega una tarea nueva marcada como no completada."""
@@ -17,6 +18,7 @@ def agregar_tarea(lista, titulo, fecha):
     lista.append(tarea)
     return tarea
 
+
 def completar_tarea(lista, id_tarea):
     """Marca una tarea como completada. Devuelve False si no existe."""
     pos = _buscar_posicion(lista, id_tarea)
@@ -24,6 +26,7 @@ def completar_tarea(lista, id_tarea):
         return False
     lista[pos]["completada"] = True
     return True
+
 
 def eliminar_tarea(lista, id_tarea):
     """Elimina una tarea. Devuelve False si no existe."""
