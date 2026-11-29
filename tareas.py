@@ -1,14 +1,15 @@
-# Tarea: {"id": 1, "titulo": "Estudiar", "fecha": "2026-11-30", "completada": False}
+# Tarea: {"id": 1, "titulo": "Estudiar", 
+# "fecha": "2026-11-30", "completada": False}
 
 def _buscar_posicion(lista, id_tarea):
-    """Devuelve la posición de la tarea con ese id, o None si no existe."""
+    """Devuelve la posición de la tarea con ese id o None si no existe."""
     for i, tarea in enumerate(lista):
         if tarea["id"] == id_tarea:
             return i
     return None
 
 def agregar_tarea(lista, titulo, fecha):
-    """Agrega una tarea nueva, marcada como no completada."""
+    """Agrega una tarea nueva marcada como no completada."""
     if not titulo.strip():
         raise ValueError("El título no puede estar vacío")
     nuevo_id = max((t["id"] for t in lista), default=0) + 1
