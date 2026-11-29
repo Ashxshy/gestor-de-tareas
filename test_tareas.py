@@ -8,7 +8,3 @@ def test_agregar_tarea():
    assert lista[0]["fecha"]=="2026-11-30"
    assert lista[0]["completada"]==False
 
-
-
-
-
